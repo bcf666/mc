@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniCraft — HTML 版我的世界</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
 
+    <!-- 准星 -->
+    <div id="crosshair" aria-hidden="true">
+      <div class="cross-h"></div>
+      <div class="cross-v"></div>
+    </div>
+
+    <!-- 调试信息（F3 切换） -->
+    <div id="debug-info" class="hidden">
+      <div>MiniCraft v0.1</div>
+      <div id="debug-fps">FPS: 0</div>
+      <div id="debug-pos">X: 0 Y: 0 Z: 0</div>
+      <div id="debug-target">Target: (--, --, --)</div>
+      <div id="debug-blocks">Blocks: 0</div>
+    </div>
+
+    <!-- 物品栏 -->
+    <div id="hotbar" aria-label="物品栏"></div>
+    <div id="hotbar-label">按 1–9 / 滚轮 切换方块</div>
+
+    <!-- 操作提示 -->
+    <div id="help-hint" class="hidden">
+      <div><b>操作说明</b></div>
+      <div>WASD — 移动</div>
+      <div>Space — 跳</div>
+      <div>Shift — 加速</div>
+      <div>鼠标 — 视角</div>
+      <div>左键 — 破坏方块</div>
+      <div>右键 — 放置方块</div>
+      <div>1–9 / 滚轮 — 切换方块</div>
+      <div>F3 — 调试信息</div>
+      <div>H — 显示/隐藏本提示</div>
+      <div class="small">按 Esc 可释放鼠标</div>
+    </div>
+
+    <!-- 开始遮罩 -->
+    <div id="overlay">
+      <div class="overlay-box">
+        <h1>MiniCraft</h1>
+        <p class="subtitle">用 HTML 复刻的我的世界</p>
+        <button id="start-btn">点击开始游戏</button>
+        <p class="hint">提示：左键破坏 · 右键放置 · WASD 移动 · Space 跳跃</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js 核心（优先 unpkg，失败则 jsdelivr） -->
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- PointerLockControls 以普通脚本形式附加到 THREE -->
+  <script src="https://unpkg.com/three@0.158.0/examples/js/controls/PointerLockControls.js"></script>
+  <script>
+    if (typeof THREE === 'undefined' || !THREE.PointerLockControls) {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/controls/PointerLockControls.js"><\/script>');
+    }
+  </script>
+
+  <!-- 游戏脚本（顺序很重要） -->
+  <script src="js/constants.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
